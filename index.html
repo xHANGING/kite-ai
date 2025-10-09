@@ -1,333 +1,276 @@
-<!--
-KITE AI — Final Legendary Landing (Single-file)
-Includes:
-- Inline SVG logo (so no external assets needed)
-- Hero, About, Airdrop Rules, Quiz (5 questions), Team, Tokenomics (placeholder), Footer
-- Quiz saves participants to localStorage and supports CSV export
-- CTA links: Discord (https://discord.gg/gokiteai), Twitter (https://x.com/GoKiteAI)
-- Founder X handle: @scottshics (links to https://x.com/scottshics)
-- Chain: Ethereum (display only). If you want wallet-sign verification, I can add MetaMask next.
-
-How to use:
-1) Save as `index.html` and open in browser to test locally.
-2) Upload to Vercel/Netlify or hosting of your choice for public link.
-3) To add wallet verification or backend storage, tell me and I'll add the code.
--->
-
 <!doctype html>
 <html lang="hi">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Kite AI — Community-owned Intelligence</title>
-<meta name="description" content="Kite AI — Decentralized intelligence platform. Join Discord, take the airdrop quiz and become eligible for the Kite AI airdrop." />
-<style>
-:root{--bg:#041128;--card:#071428;--accent:#06b6d4;--muted:#9fb0bd;--glass:rgba(255,255,255,0.03)}
-*{box-sizing:border-box}
-body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial;background:linear-gradient(180deg,#001426 0%, #041128 100%);color:#e8f3fb;-webkit-font-smoothing:antialiased}
-.container{max-width:1100px;margin:0 auto;padding:28px}
-header{position:sticky;top:0;background:linear-gradient(180deg, rgba(2,6,23,0.5), rgba(2,6,23,0.15));backdrop-filter: blur(6px);border-bottom:1px solid rgba(255,255,255,0.02);z-index:50}
-.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
-.brand{display:flex;align-items:center;gap:12px}
-.logo-wrap{width:44px;height:44px}
-.brand h3{margin:0;font-size:16px}
-.navlinks{display:flex;gap:12px;align-items:center}
-.navlinks a{color:var(--muted);text-decoration:none;font-weight:600;font-size:13px}
-.cta{background:var(--accent);color:#012229;padding:8px 12px;border-radius:10px;font-weight:700;border:0;cursor:pointer}
-.hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:48px 0}
-.hero h1{font-size:34px;margin:0 0 12px;line-height:1.02}
-.lead{color:var(--muted);font-size:15px;margin:0 0 18px}
-.actions{display:flex;gap:12px}
-.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
-.stats{display:flex;gap:12px;margin-top:16px}
-.stat{background:transparent;padding:10px;border-radius:8px;text-align:center;border:1px solid rgba(255,255,255,0.02)}
-.stat h4{margin:0;font-size:18px}
-.section{padding:40px 0;border-top:1px solid rgba(255,255,255,0.02)}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.feature{padding:18px;border-radius:12px;background:rgba(255,255,255,0.01);border:1px solid rgba(255,255,255,0.02)}
-.small{font-size:13px;color:var(--muted)}
-.progress{height:10px;background:rgba(255,255,255,0.03);border-radius:999px;overflow:hidden}
-.progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#7dd3fc);width:0%}
-.quiz-frame{background:transparent;padding:12px;border-radius:10px}
-input,textarea,select{background:transparent;border:1px solid rgba(255,255,255,0.03);color:inherit;padding:8px;border-radius:8px;width:100%}
-button.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);padding:8px 10px;border-radius:8px}
-footer{padding:28px 0;color:var(--muted);text-align:center}
-@media(max-width:980px){.hero{grid-template-columns:1fr;padding:28px 0}.grid-3{grid-template-columns:1fr}.navlinks{display:none}}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kite AI — Ultimate Mixed Background</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--accent1:#7c5cff;--accent2:#00d2ff;--accent3:#ff6ec7;--muted:rgba(255,255,255,0.8);font-family:Inter,system-ui,Arial,sans-serif}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{background:#030312;color:#fff;overflow:hidden}
+
+    /* Layered canvases sit behind content */
+    .bg-layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+    .container{position:relative;z-index:3;max-width:1100px;margin:0 auto;padding:36px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:8px 0}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo .mark{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(124,92,255,0.22)}
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:700}
+    .btn{background:linear-gradient(90deg,var(--accent1),var(--accent2),var(--accent3));padding:10px 18px;border-radius:14px;color:#fff;font-weight:800;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,0.6)}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:56px 0}
+    h1{font-size:44px;margin:0 0 12px 0;letter-spacing:-0.5px;line-height:1.05}
+    p.lead{color:var(--muted);margin:0 0 18px 0;font-size:17px}
+    .glass-card{background:rgba(255,255,255,0.03);padding:18px;border-radius:14px;backdrop-filter:blur(8px);box-shadow:0 10px 40px rgba(2,6,23,0.7)}
+
+    footer{border-top:1px solid rgba(255,255,255,0.04);margin-top:48px;padding-top:20px;display:flex;justify-content:space-between;align-items:center}
+
+    @media(max-width:900px){.hero{grid-template-columns:1fr;}.container{padding:18px}}
+  </style>
 </head>
 <body>
-<header>
-  <div class="container nav">
-    <div class="brand">
-      <div class="logo-wrap">
-        <!-- Inline SVG logo created dynamically for Kite AI -->
-        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
-          <defs>
-            <linearGradient id="g1" x1="0" x2="1">
-              <stop offset="0%" stop-color="#06b6d4" />
-              <stop offset="100%" stop-color="#7dd3fc" />
-            </linearGradient>
-          </defs>
-          <rect width="100" height="100" rx="16" fill="url(#g1)" />
-          <g transform="translate(18,20) scale(0.64)" fill="#012229">
-            <path d="M32 4 L60 12 L48 44 L20 36 Z"/>
-            <circle cx="70" cy="68" r="10" />
-          </g>
-        </svg>
+  <!-- Layers: 1) stars 2) aurora waves 3) liquid blobs/metaballs 4) neon grid 5) mouse trail (particles) -->
+  <canvas id="stars" class="bg-layer"></canvas>
+  <canvas id="aurora" class="bg-layer"></canvas>
+  <canvas id="blobs" class="bg-layer"></canvas>
+  <canvas id="grid" class="bg-layer"></canvas>
+  <canvas id="trail" class="bg-layer"></canvas>
+
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="mark"></div>
+        <div>
+          <div style="font-weight:900;letter-spacing:0.6px">KITE AI</div>
+          <div style="font-size:12px;color:var(--muted)">Quiz • Airdrop • Community</div>
+        </div>
       </div>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#quiz">Play</a>
+        <a href="#community">Community</a>
+        <a class="btn" href="https://x.com/GoKiteAI" target="_blank">Follow @GoKiteAI</a>
+      </nav>
+    </header>
+
+    <section class="hero">
       <div>
-        <h3>Kite AI</h3>
-        <div class="small">Community-owned intelligence</div>
+        <h1>Ultimate Mixed Background — Aurora + Galaxy + Neon Grid + Liquid + Interactive Trail</h1>
+        <p class="lead">Yeh background 5 layers ko intelligently blend karta hai: starfield, undulating aurora waves, morphing neon blobs (metaball-like), perspective neon grid, aur cursor-reactive particle trail. Premium, attention-grabbing, aur performance-aware.</p>
+        <a class="btn" href="#quiz">Start Quiz</a>
       </div>
-    </div>
-    <nav class="navlinks">
-      <a href="#about">About</a>
-      <a href="#airdrop">Airdrop</a>
-      <a href="#quiz">Quiz</a>
-      <a href="#team">Team</a>
-      <a href="https://x.com/GoKiteAI" target="_blank">Twitter</a>
-      <a href="https://discord.gg/gokiteai" target="_blank" class="cta">Join Discord</a>
-    </nav>
-  </div>
-</header>
-
-<main class="container">
-  <section class="hero">
-    <div>
-      <h1>Kite AI — Decentralized Intelligence for Everyone</h1>
-      <p class="lead">Join the Kite community: contribute models, run agents, and qualify for the Kite airdrop by completing simple on-chain and off-chain tasks.</p>
-      <div class="actions">
-        <button class="cta" onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">Take Quiz</button>
-        <a href="https://discord.gg/gokiteai" target="_blank" class="btn-ghost" style="display:inline-flex;align-items:center;gap:8px">Join Discord</a>
-      </div>
-
-      <div class="stats">
-        <div class="stat"><h4>OG</h4><div class="small">Community</div></div>
-        <div class="stat"><h4>1M+</h4><div class="small">Network Signals</div></div>
-        <div class="stat"><h4>ETH</h4><div class="small">Primary Chain</div></div>
-      </div>
-    </div>
-
-    <aside>
-      <div class="card">
-        <h4 style="margin:0 0 8px">Airdrop Snapshot</h4>
-        <div class="small">Complete tasks to increase allocation.</div>
-        <div style="margin-top:12px">
-          <div style="display:flex;justify-content:space-between"><div class="small">Tasks completed</div><div class="small" id="taskPctText">0%</div></div>
-          <div style="margin-top:8px" class="progress"><i id="taskBar" style="width:0%"></i></div>
-        </div>
-        <div style="margin-top:12px;display:flex;gap:8px"><button class="cta" onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">Take Quiz</button><button class="btn-ghost" onclick="exportSample()">Export CSV</button></div>
-      </div>
-
-      <div style="height:12px"></div>
-
-      <div class="card">
-        <h4 style="margin:0 0 8px">Founder</h4>
-        <div class="small">Scott — <a href="https://x.com/scottshics" target="_blank" style="color:var(--accent)">@scottshics</a></div>
-      </div>
-    </aside>
-  </section>
-
-  <section id="about" class="section">
-    <h2>About Kite AI</h2>
-    <p class="small">Kite AI builds a community-owned stack for AI: model hubs, modular agents, and a decentralized compute marketplace. Contributors earn reputation and token allocations through community tasks and verified participation.</p>
-  </section>
-
-  <section id="airdrop" class="section">
-    <h2>Airdrop Rules</h2>
-    <div style="display:flex;gap:18px;margin-top:12px;align-items:flex-start">
-      <div style="flex:1">
-        <ol class="small">
-          <li>Join the Discord: <a href="https://discord.gg/gokiteai" target="_blank">discord.gg/gokiteai</a></li>
-          <li>Complete the on-site Quiz (minimum <strong>70%</strong> required).</li>
-          <li>Verify wallet ownership using MetaMask (signature required) — Ethereum mainnet.</li>
-          <li>Complete at least one social task (tweet + tag @GoKiteAI).</li>
-          <li>Hold the Kite NFT (mint details will be shared on Discord).</li>
-        </ol>
-      </div>
-      <div style="width:360px">
-        <div class="card"><h4 style="margin:0">Progress</h4>
-          <div class="small" style="margin-top:8px">Tasks completed: <span id="completedCount">0</span>/5</div>
-          <div style="margin-top:8px" class="progress"><i id="progressTasks" style="width:0%"></i></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="quiz" class="section">
-    <h2>Take the Quiz</h2>
-    <div style="margin-top:12px;display:grid;grid-template-columns:1fr 360px;gap:18px">
-      <div>
-        <div class="quiz-frame" id="quizMain">
-          <div class="small">Quiz start karne ke liye side form bharo.</div>
-        </div>
-        <div class="small" style="margin-top:8px">Note: Results saved locally. Use Export CSV to download participants.</div>
-      </div>
-
       <aside>
-        <div class="card">
-          <h4>Participant</h4>
-          <div style="margin-top:8px">
-            <label class="small">Naam</label>
-            <input id="form_name" placeholder="Full name" />
-            <label class="small" style="margin-top:8px">Twitter/X handle (optional)</label>
-            <input id="form_x" placeholder="@handle" />
-            <label class="small" style="margin-top:8px">Wallet (0x...)</label>
-            <input id="form_wallet" placeholder="0x..." />
-            <div style="display:flex;gap:8px;margin-top:10px"><button class="cta" id="startBtn">Start Quiz</button><button class="btn-ghost" id="exportBtn">Export CSV</button></div>
-            <div style="margin-top:10px" class="small">Chain: Ethereum (ETH mainnet) — wallet verification optional now.</div>
-          </div>
+        <div class="glass-card">
+          <h3>Demo Quiz</h3>
+          <p style="color:var(--muted)">Sample card with glassmorphism — background is fully layered and configurable.</p>
         </div>
       </aside>
-    </div>
-  </section>
+    </section>
 
-  <section id="team" class="section">
-    <h2>Team</h2>
-    <div class="grid-3" style="margin-top:12px">
-      <div class="feature"><h4>Scott</h4><p class="small">Founder — <a href="https://x.com/scottshics" target="_blank" style="color:var(--accent)">@scottshics</a></p></div>
-      <div class="feature"><h4>Open</h4><p class="small">Community contributors</p></div>
-      <div class="feature"><h4>Join</h4><p class="small">More roles on Discord</p></div>
-    </div>
-  </section>
+    <footer>
+      <div><strong>Kite AI</strong> • Ultimate Background Demo</div>
+      <div><a href="https://discord.gg/gokiteai" target="_blank" style="color:var(--muted);margin-left:12px">Discord</a></div>
+    </footer>
+  </div>
 
-  <section id="tokenomics" class="section">
-    <h2>Tokenomics (Placeholder)</h2>
-    <div style="margin-top:12px">
-      <div class="card small">Total supply and allocation will be published prior to the token launch. For now, community allocation and contributor grants are reserved.</div>
-    </div>
-  </section>
+  <script>
+    // Utility: set canvas size to device pixels
+    function fitCanvas(canvas){
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      canvas.style.width = window.innerWidth + 'px';
+      canvas.style.height = window.innerHeight + 'px';
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      return ctx;
+    }
 
-  <footer>
-    <div class="small">© Kite AI — Built with ♥ • Founder: <a href="https://x.com/scottshics" target="_blank" style="color:var(--accent)">@scottshics</a> • <a href="https://discord.gg/gokiteai" target="_blank">Discord</a> • <a href="https://x.com/GoKiteAI" target="_blank">Twitter</a></div>
-  </footer>
-</main>
+    // === STARS LAYER ===
+    const starsCanvas = document.getElementById('stars');
+    const starsCtx = fitCanvas(starsCanvas);
+    let stars = [];
+    function initStars(){
+      stars = [];
+      const count = Math.floor((window.innerWidth*window.innerHeight)/9000);
+      for(let i=0;i<count;i++){
+        stars.push({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,r:Math.random()*1.6,alpha:0.2+Math.random()*0.9,tw:Math.random()*Math.PI*2,spd:0.0005+Math.random()*0.002});
+      }
+    }
+    function drawStars(time){
+      starsCtx.clearRect(0,0,window.innerWidth,window.innerHeight);
+      for(const s of stars){
+        s.tw += s.spd * time;
+        const a = 0.5 + 0.5*Math.sin(s.tw);
+        starsCtx.globalAlpha = s.alpha * a;
+        starsCtx.fillStyle = '#fff';
+        starsCtx.beginPath();
+        starsCtx.arc(s.x,s.y,s.r,0,Math.PI*2);
+        starsCtx.fill();
+      }
+      starsCtx.globalAlpha = 1;
+    }
 
-<script>
-// ====== Quiz config ======
-const MIN_PERCENT_TO_WIN = 70;
-const TOO_FAST_SECONDS = 6; // suspiciously fast
-const QUESTIONS = [
-  { q: 'Kite AI ka primary mission kya hai?', choices: ['Purely trading signals','Decentralize AI access','Create a social network','Sell data'], a:1 },
-  { q: 'Airdrop eligibility ke liye quiz me minimum percent kitna chahiye?', choices:['50%','60%','70%','80%'], a:2 },
-  { q: 'Wallet verification ke liye kaunsa method commonly use hota hai?', choices:['Email OTP','Signature via MetaMask','Phone call','Manual KYC'], a:1 },
-  { q: 'Kite AI community ko kya reward milta hai?', choices:['Tokens/Allocation','Free hardware','Guaranteed jobs','Nothing'], a:0 },
-  { q: 'Kite AI me contributions ka kya role hai?', choices:['No role','Governance & reputation','Only donations','Private access only'], a:1 }
-];
+    // === AURORA LAYER (sine waves with blur) ===
+    const auroraCanvas = document.getElementById('aurora');
+    const auroraCtx = fitCanvas(auroraCanvas);
+    function drawAurora(t){
+      auroraCtx.clearRect(0,0,window.innerWidth,window.innerHeight);
+      const grad = auroraCtx.createLinearGradient(0,0,window.innerWidth,window.innerHeight);
+      grad.addColorStop(0,'rgba(124,92,255,0.12)');
+      grad.addColorStop(0.5,'rgba(0,210,255,0.09)');
+      grad.addColorStop(1,'rgba(255,110,199,0.06)');
 
-// ====== App state ======
-let state = { participant:null, idx:0, answers:[], questionStart:null };
-const quizMain = document.getElementById('quizMain');
-const startBtn = document.getElementById('startBtn');
-const exportBtn = document.getElementById('exportBtn');
+      // multiple layered sine waves
+      for(let layer=0;layer<4;layer++){
+        auroraCtx.beginPath();
+        const amplitude = 40 + layer*30;
+        const wavelength = 600 - layer*80;
+        const speed = 0.0009 + layer*0.0006;
+        auroraCtx.moveTo(0,window.innerHeight*0.3 + Math.sin(t*speed + layer)*amplitude);
+        for(let x=0;x<=window.innerWidth;x+=20){
+          const y = window.innerHeight*0.3 + Math.sin((x/wavelength)*Math.PI*2 + t*speed + layer)*amplitude*(1+Math.sin(layer+t*0.0004));
+          auroraCtx.lineTo(x,y);
+        }
+        auroraCtx.lineTo(window.innerWidth,window.innerHeight);
+        auroraCtx.lineTo(0,window.innerHeight);
+        auroraCtx.closePath();
+        auroraCtx.fillStyle = grad;
+        auroraCtx.globalCompositeOperation = layer%2===0? 'lighter' : 'screen';
+        auroraCtx.globalAlpha = 0.28 - layer*0.05;
+        auroraCtx.fill();
+      }
+      auroraCtx.globalCompositeOperation = 'source-over';
+    }
 
-startBtn.addEventListener('click', ()=>{
-  const name = document.getElementById('form_name').value.trim();
-  const xHandle = document.getElementById('form_x').value.trim();
-  const wallet = document.getElementById('form_wallet').value.trim();
-  if(!name || !wallet){ alert('Naam aur wallet daalo.'); return; }
-  state.participant = {name, xHandle, wallet, startedAt: new Date().toISOString()};
-  state.idx = 0; state.answers = []; renderQuestion();
-});
+    // apply blur via CSS filter for soft aurora look
+    auroraCanvas.style.filter = 'blur(28px) saturate(120%)';
 
-exportBtn.addEventListener('click', ()=>{
-  const list = loadParticipants();
-  if(!list.length){ alert('Koi participant data nahi mila.'); return; }
-  const csv = toCSV(list);
-  downloadBlob(csv, 'kiteai-participants.csv');
-});
+    // === LIQUID BLOBS (simple metaball-like approach using blurred circles) ===
+    const blobsCanvas = document.getElementById('blobs');
+    const blobsCtx = fitCanvas(blobsCanvas);
+    let blobCenters = [];
+    function initBlobs(){
+      blobCenters = [];
+      for(let i=0;i<6;i++){
+        blobCenters.push({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight*0.7+window.innerHeight*0.15, r:80+Math.random()*140, dx:(Math.random()*2-1)*0.2, dy:(Math.random()*2-1)*0.2});
+      }
+    }
+    function drawBlobs(t){
+      blobsCtx.clearRect(0,0,window.innerWidth,window.innerHeight);
+      blobsCtx.globalCompositeOperation = 'lighter';
+      for(let i=0;i<blobCenters.length;i++){
+        const b = blobCenters[i];
+        b.x += Math.sin(t*0.0004 + i)*0.3 * (0.5+Math.random()*0.5);
+        b.y += Math.cos(t*0.0003 + i)*0.25 * (0.5+Math.random()*0.5);
+        const g = blobsCtx.createRadialGradient(b.x,b.y,b.r*0.1,b.x,b.y,b.r);
+        g.addColorStop(0,'rgba(124,92,255,0.55)');
+        g.addColorStop(0.4,'rgba(0,210,255,0.18)');
+        g.addColorStop(1,'rgba(0,0,0,0)');
+        blobsCtx.fillStyle = g;
+        blobsCtx.beginPath();
+        blobsCtx.arc(b.x,b.y,b.r,0,Math.PI*2);
+        blobsCtx.fill();
+      }
+      blobsCtx.globalCompositeOperation = 'source-over';
+      blobsCanvas.style.filter = 'blur(40px)';
+      blobsCanvas.style.opacity = 0.95;
+    }
 
-function renderQuestion(){
-  const i = state.idx; if(i >= QUESTIONS.length){ showResult(); return; }
-  const q = QUESTIONS[i];
-  quizMain.innerHTML = `
-    <div style="font-weight:700">Q${i+1}. ${escapeHtml(q.q)}</div>
-    <div style="margin-top:12px">${q.choices.map((c,ci)=>`<div class=\"choice\" data-ci=\"${ci}\" style=\"padding:10px;border-radius:8px;margin-top:8px;background:rgba(255,255,255,0.02);cursor:pointer\">${escapeHtml(c)}</div>`).join('')}</div>
-    <div style="margin-top:12px;display:flex;justify-content:space-between"><div class="small">Question ${i+1} of ${QUESTIONS.length}</div><button id="nextQ" class="cta" disabled>Next</button></div>
-  `;
-  state.questionStart = Date.now();
-  attachChoiceHandlers();
-}
+    // === NEON GRID (perspective) ===
+    const gridCanvas = document.getElementById('grid');
+    const gridCtx = fitCanvas(gridCanvas);
+    function drawGrid(t){
+      gridCtx.clearRect(0,0,window.innerWidth,window.innerHeight);
+      gridCtx.save();
+      gridCtx.translate(window.innerWidth/2, window.innerHeight*0.78);
+      gridCtx.scale(1,0.45);
+      const spacing = 60;
+      gridCtx.lineWidth = 1.2;
+      for(let z=0; z<20; z++){
+        const depth = z*10;
+        const alpha = Math.max(0, 0.8 - z*0.04);
+        gridCtx.beginPath();
+        for(let x=-window.innerWidth; x<=window.innerWidth; x+=spacing){
+          const sx = x / (1 + z*0.08);
+          gridCtx.moveTo(sx, -depth);
+          gridCtx.lineTo(sx, 600);
+        }
+        const hue = 200 + Math.sin(t*0.0005 + z)*40;
+        gridCtx.strokeStyle = `hsla(${hue},90%,65%,${alpha*0.45})`;
+        gridCtx.shadowColor = `hsla(${hue},90%,65%,${alpha*0.25})`;
+        gridCtx.shadowBlur = 18;
+        gridCtx.stroke();
+      }
+      // horizontal perspective lines
+      gridCtx.beginPath();
+      for(let y=0; y<20; y++){
+        const py = 80 + y*26 + Math.sin(t*0.0006 + y)*6;
+        for(let x=-window.innerWidth; x<=window.innerWidth; x+=spacing){
+          const sx = x / (1 + y*0.08);
+          if(x === -window.innerWidth) gridCtx.moveTo(sx, py);
+          else gridCtx.lineTo(sx, py);
+        }
+      }
+      gridCtx.strokeStyle = 'rgba(80,220,255,0.06)';
+      gridCtx.lineWidth = 1.2;
+      gridCtx.stroke();
+      gridCtx.restore();
+    }
 
-function attachChoiceHandlers(){
-  const choiceEls = Array.from(document.querySelectorAll('.choice'));
-  const nextBtn = document.getElementById('nextQ'); let selected = null;
-  choiceEls.forEach(el=>el.addEventListener('click', ()=>{
-    choiceEls.forEach(x=>x.style.outline=''); el.style.outline='2px solid rgba(6,182,212,0.2)'; selected = parseInt(el.dataset.ci,10); nextBtn.disabled = false;
-  }));
-  nextBtn.addEventListener('click', ()=>{
-    const timeTaken = (Date.now()-state.questionStart)/1000; const flaggedFast = timeTaken < TOO_FAST_SECONDS;
-    state.answers.push({qIndex: state.idx, picked: selected, timeTaken, flaggedFast});
-    state.idx++; renderQuestion();
-  });
-}
+    // === MOUSE TRAIL / PARTICLES ===
+    const trailCanvas = document.getElementById('trail');
+    const trailCtx = fitCanvas(trailCanvas);
+    let particles = [];
+    let mouse = {x:window.innerWidth/2,y:window.innerHeight/2,down:false};
+    function spawnParticle(x,y){
+      particles.push({x,y,vx:(Math.random()-0.5)*2,vy:(Math.random()-0.5)*2,life:60+Math.random()*40,size:2+Math.random()*6,hue: Math.random()*360});
+      if(particles.length>220) particles.shift();
+    }
+    window.addEventListener('pointermove', (e)=>{ mouse.x=e.clientX; mouse.y=e.clientY; spawnParticle(e.clientX,e.clientY); });
+    window.addEventListener('pointerdown', ()=>{ mouse.down=true; });
+    window.addEventListener('pointerup', ()=>{ mouse.down=false; });
 
-function showResult(){
-  const correct = state.answers.reduce((acc,a)=>acc + (QUESTIONS[a.qIndex].a === a.picked ? 1:0), 0);
-  const percent = Math.round((correct/QUESTIONS.length)*100);
-  const eligible = percent >= MIN_PERCENT_TO_WIN;
-  const suspicious = state.answers.some(a=>a.flaggedFast);
+    function updateParticles(){
+      trailCtx.clearRect(0,0,window.innerWidth,window.innerHeight);
+      for(let i=particles.length-1;i>=0;i--){
+        const p = particles[i];
+        p.x += p.vx + (mouse.x - p.x)*0.02;
+        p.y += p.vy + (mouse.y - p.y)*0.02;
+        p.vx *= 0.98; p.vy *= 0.98; p.life--;
+        trailCtx.beginPath();
+        trailCtx.fillStyle = `hsla(${p.hue},85%,60%,${Math.max(0, p.life/120)})`;
+        trailCtx.arc(p.x,p.y, p.size * Math.max(0, p.life/120), 0, Math.PI*2);
+        trailCtx.fill();
+        if(p.life<=0) particles.splice(i,1);
+      }
+    }
 
-  quizMain.innerHTML = `
-    <div style="padding:12px;border-radius:8px;background:rgba(255,255,255,0.02)">
-      <div style="font-weight:800;font-size:18px">Score: ${correct}/${QUESTIONS.length} — ${percent}%</div>
-      <div class="small" style="margin-top:8px">Eligibility: <strong>${eligible? 'Eligible' : 'Not eligible'}</strong></div>
-      <div class="small">Suspicious: <strong>${suspicious? 'Yes (too-fast answers)' : 'No'}</strong></div>
-      <div style="margin-top:10px;display:flex;gap:8px"><button id="saveP" class="cta">Save Participant</button><button id="retake" style="background:#ef4444;color:#fff;border:0;padding:8px 10px;border-radius:8px">Retake</button></div>
-    </div>
-  `;
-  document.getElementById('saveP').addEventListener('click', ()=>saveParticipant(correct, percent, eligible, suspicious));
-  document.getElementById('retake').addEventListener('click', ()=>{ state.idx = 0; state.answers = []; state.participant.startedAt = new Date().toISOString(); renderQuestion(); });
-}
+    // === INIT & ANIMATE ===
+    function initAll(){
+      fitCanvas(starsCanvas); fitCanvas(auroraCanvas); fitCanvas(blobsCanvas); fitCanvas(gridCanvas); fitCanvas(trailCanvas);
+      initStars(); initBlobs();
+    }
 
-function saveParticipant(score, percent, eligible, suspicious){
-  const data = loadParticipants();
-  const entry = {
-    id: 'p_'+Date.now(),
-    name: state.participant.name,
-    xHandle: state.participant.xHandle,
-    wallet: state.participant.wallet,
-    score, percent, eligible, suspicious,
-    answers: JSON.stringify(state.answers),
-    startedAt: state.participant.startedAt,
-    finishedAt: new Date().toISOString()
-  };
-  data.push(entry); localStorage.setItem('kite_participants', JSON.stringify(data));
-  alert('Participant saved locally. Use Export CSV to download.');
-  // Update airdrop progress UI: treat quiz as 1 task
-  markTaskDone('quiz');
-}
+    let last = performance.now();
+    function loop(now){
+      const dt = now - last; last = now;
+      drawStars(now*0.001);
+      drawAurora(now);
+      drawBlobs(now);
+      drawGrid(now);
+      updateParticles();
+      requestAnimationFrame(loop);
+    }
 
-function loadParticipants(){ try{ const raw = localStorage.getItem('kite_participants'); return raw? JSON.parse(raw):[] } catch(e){ return [] } }
+    window.addEventListener('resize', ()=>{ initAll(); });
+    initAll(); requestAnimationFrame(loop);
 
-function toCSV(arr){ const keys=['id','name','xHandle','wallet','score','percent','eligible','suspicious','startedAt','finishedAt','answers']; const lines=[keys.join(',')]; arr.forEach(r=>{ const row = keys.map(k=>`"${(r[k]||'').toString().replace(/"/g,'""')}"`).join(','); lines.push(row) }); return lines.join('\n') }
-
-function downloadBlob(text, filename){ const blob = new Blob([text], {type:'text/csv;charset=utf-8;'}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url) }
-
-// Quick sample export
-function exportSample(){ const sample = [{id:'p_1',name:'Test User',xHandle:'@test',wallet:'0xabc',score:5,percent:100,eligible:true,answers:'[]',startedAt:new Date().toISOString(),finishedAt:new Date().toISOString()}]; const csv = toCSV(sample); downloadBlob(csv,'kite-sample.csv') }
-
-// Task tracking (simple client-side)
-const TASKS = { mint:false, discord:false, quiz:false, social:false, wallet:false };
-function markTaskDone(task){ if(TASKS[task]!==undefined) TASKS[task]=true; updateTaskUI(); }
-function updateTaskUI(){ const done = Object.values(TASKS).filter(x=>x).length; const pct = Math.round((done/Object.keys(TASKS).length)*100); document.getElementById('taskBar').style.width = pct + '%'; document.getElementById('taskPctText').innerText = pct + '%'; document.getElementById('completedCount').innerText = done; document.getElementById('progressTasks').style.width = pct + '%'; }
-updateTaskUI();
-
-// mark discord quick link click as done
-const discordLink = document.querySelector('a[href="https://discord.gg/gokiteai"]'); if(discordLink){ discordLink.addEventListener('click', ()=>{ markTaskDone('discord'); }) }
-
-// Export participants button
-document.getElementById('exportBtn').addEventListener('click', ()=>{ const list = loadParticipants(); if(!list.length){ alert('No participants'); return } const csv = toCSV(list); downloadBlob(csv,'kite-participants.csv') });
-
-// Utilities
-function escapeHtml(s){ return String(s).replace(/[&<>\\\"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\\"':'&quot;'}[c]||c)) }
-
-// Optional: MetaMask signature placeholder (non-functional stub) - ask if you want real integration
-function requestWalletSignature(){ alert('MetaMask signature feature not yet enabled. Agar chaho toh main add kar dunga.'); }
-
-// Social CTA: open Twitter
-const twitterLink = document.querySelector('a[href="https://x.com/GoKiteAI"]'); if(twitterLink){ twitterLink.addEventListener('click', ()=>{ markTaskDone('social'); }) }
-
-</script>
+    // Performance note: Layers use CSS blur + subtle opacity to mimic heavy effects while keeping CPU reasonable.
+  </script>
 </body>
 </html>
